@@ -73,7 +73,7 @@ const boot = { brand: BRAND, kit: CONTENT.kit || null, free_threshold: free, fla
       {[0, 1].map(() => (
         <Fragment>
           {topbar.slice(0, 1).map((t) => <span>{t}</span>)}
-          {free > 0 && <span>🚚 Miễn phí giao hàng đơn từ {free.toLocaleString('vi-VN')}đ</span>}
+          {free > 0 && <span>{CONTENT.no_emoji ? '' : '🚚 '}Miễn phí giao hàng đơn từ {free.toLocaleString('vi-VN')}đ</span>}
           {flash.sale && <span>⚡ Flash Sale đang diễn ra, số suất có hạn</span>}
           {topbar.slice(1).map((t) => <span>{t}</span>)}
         </Fragment>
@@ -85,7 +85,7 @@ const boot = { brand: BRAND, kit: CONTENT.kit || null, free_threshold: free, fla
       <button class="icon-btn menu-btn" aria-label="Mở menu" data-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <a href="/" class="logo" aria-label={`${BRAND} trang chủ`}><img src={logo} alt={BRAND} width="90" height="40" /></a>
       <nav class="nav" id="nav">
-        {nav.map(([href, label, key]) => <a href={href} class:list={[{ active: p.active === key, 'nav-flash': key === 'flash' }]}>{key === 'flash' ? '⚡ ' : ''}{label}</a>)}
+        {nav.map(([href, label, key]) => <a href={href} class:list={[{ active: p.active === key, 'nav-flash': key === 'flash' }]}>{key === 'flash' && !CONTENT.no_emoji ? '⚡ ' : ''}{label}</a>)}
       </nav>
       <div class="spacer"></div>
       {FEATURES.affiliate && <a href="/ctv" class="btn sm ghost ctv-link">{CONTENT.ctv_cta || `Kiếm tiền cùng ${BRAND}`}</a>}

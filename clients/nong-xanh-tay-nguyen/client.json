@@ -71,9 +71,9 @@
         "Cộng tác viên hoa hồng 3–5%"
       ],
       "products_eyebrow": "Nhà vườn chọn nhiều",
-      "products_title": "Sản phẩm được tin dùng",
+      "products_title": "Bà con hay mua",
       "stats": [],
-      "cta": "Chọn giải pháp cho vườn",
+      "cta": "Xem giải pháp theo cây",
       "hero_badge": "Mùa cà phê chín ở Buôn Ma Thuột",
       "pains_title": "Nhà vườn Tây Nguyên đang mất tiền ở đâu?",
       "pains": [
@@ -175,7 +175,7 @@
       ],
       "video": "/assets/video/nong-xanh-tvc-16x9.mp4",
       "video_poster": "/assets/img/vuon/tvc-poster.webp",
-      "video_title": "Câu chuyện của những nhà vườn chọn Nông Xanh",
+      "video_title": "Chuyện anh Ba và thuốc giả",
       "youtube": [
         {
           "id": "YnVZ75tiXuI",
@@ -189,14 +189,9 @@
       "knowledge_title": "Kiến thức nhà nông",
       "knowledge": [
         {
-          "img": "/assets/img/vuon/bv-saurieng.webp",
+          "img": "/assets/img/vuon/crop-saurieng.webp",
           "title": "Cách chọn sầu riêng Musang King ngon, chín tự nhiên",
           "url": "https://nongxanh.net/cach-chon-sau-rieng-musang-king-ngon-chin-tu-nhien-va-dung-chuan/"
-        },
-        {
-          "img": "/assets/img/vuon/bv-namre.webp",
-          "title": "Nấm rễ Mycorrhiza: sự cộng sinh hoàn hảo cho cây trồng",
-          "url": "https://nongxanh.net/nam-re-mycorrhiza-su-cong-sinh-hoan-hao-cho-cay-trong/"
         },
         {
           "img": "/assets/img/vuon/bv-kem.webp",
@@ -204,19 +199,9 @@
           "url": "https://nongxanh.net/phat-hien-thieu-kem-va-bien-phap-khac-phuc-tren-chanh-day/"
         },
         {
-          "img": "/assets/img/vuon/bv-visinh.webp",
-          "title": "Những vi sinh vật có lợi với đất",
-          "url": "https://nongxanh.net/nhung-vi-sinh-vat-co-loi-voi-dat/"
-        },
-        {
-          "img": "/assets/img/vuon/bv-chiphi.webp",
+          "img": "/assets/img/vuon/vuon-tham-vuon.webp",
           "title": "Dự toán chi phí, lợi nhuận trồng 1 ha chanh dây",
           "url": "https://nongxanh.net/du-toan-chi-phi-loi-nhuan-trong-1-ha-chanh-day/"
-        },
-        {
-          "img": "/assets/img/vuon/bv-chanhvang.webp",
-          "title": "Phân loại kích thước chanh dây vàng",
-          "url": "https://nongxanh.net/phan-loai-kich-thuoc-chanh-day-vang/"
         }
       ],
       "testimonials": [],
@@ -234,7 +219,9 @@
         "MP-MATAXYL-100G",
         "NX-VISINH-TRAUVANG"
       ],
-      "title_hl": 6
+      "title_hl": 0,
+      "lead_short": "Hàng chính hãng Hàn-Việt, Map Pacific, Sumitomo, Ngân Anh. Kỹ sư xem ảnh lá qua Zalo và chỉ đúng thuốc, miễn phí.",
+      "promise_line": "Hàng chính hãng có tem nhãn. Tư vấn kỹ thuật miễn phí. Giao tận vườn, kiểm hàng rồi mới trả tiền."
     },
     "story": {
       "title": "Tốt từ tâm, nâng tầm nông sản Việt",
@@ -310,9 +297,8 @@
       "sections": []
     },
     "topbar": [
-      "🌿 Kỹ thuật miễn phí: gọi, Zalo 0901 968 567 (ThS. Hồ Minh Ngọc)",
-      "💳 Chuyển khoản QR hoặc trả tiền khi nhận hàng (COD)",
-      "🚚 Miễn phí giao hàng đơn từ 300.000đ"
+      "Kỹ thuật miễn phí: gọi hoặc Zalo 0901 968 567",
+      "Chuyển khoản QR hoặc trả tiền khi nhận hàng"
     ],
     "footer_about": "Phân bón, thuốc bảo vệ thực vật chính hãng và kỹ thuật thực chiến tại vườn cho nhà vườn cà phê, hồ tiêu, sầu riêng, chanh dây. Kỹ thuật: ThS. Hồ Minh Ngọc, 0901 968 567.",
     "disclaimer": "Giá trên website là giá bán lẻ tham khảo, có thể thay đổi theo đợt hàng. Đọc kỹ nhãn trước khi dùng thuốc bảo vệ thực vật.",
@@ -514,7 +500,8 @@
       "combo": "Combo"
     },
     "story_link": "Về Nông Xanh Tây Nguyên",
-    "ctv_cta": "Kiếm tiền cùng Nông Xanh"
+    "ctv_cta": "Kiếm tiền cùng Nông Xanh",
+    "no_emoji": true
   },
   "settings": {
     "shop": {

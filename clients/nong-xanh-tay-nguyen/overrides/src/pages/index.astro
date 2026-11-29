@@ -14,7 +14,8 @@ const P = Object.fromEntries(cat.products.map((p) => [p.sku, p]));
 const vnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
 const combos = cat.products.filter((p) => p.kind === 'combo');
 const featured = (H.featured_skus || []).map((k) => P[k]).filter((p) => p && p.kind !== 'combo').slice(0, 8);
-const cropProducts = Object.fromEntries(PERSONAS.map((x) => [x.id, cat.products.filter((p) => p.kind !== 'combo' && p.personas?.includes(x.id)).slice(0, 4)]));
+const priced = (a) => [...a].sort((x, y) => (y.effective_price > 0) - (x.effective_price > 0));
+const cropProducts = Object.fromEntries(PERSONAS.map((x) => [x.id, priced(cat.products.filter((p) => p.kind !== 'combo' && p.personas?.includes(x.id))).slice(0, 4)]));
 const cropCombo = Object.fromEntries(PERSONAS.map((x) => [x.id, combos.find((p) => p.personas?.includes(x.id))]));
 const brandCount = (line) => cat.products.filter((p) => p.line === line).length;
 const brandPacks = (line) => cat.products.filter((p) => p.line === line && p.kind !== 'combo' && p.image).slice(0, 3);
@@ -28,6 +29,10 @@ const faqLd = FAQS.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPa
 const heroPacks = (H.hero_packs || []).map((k) => P[k]).filter(Boolean).slice(0, 3);
 const words = String(H.title || BRAND).split(/\s+/);
 const tel = (x) => String(x).replace(/\D/g, '');
+// Biểu tượng nét (Lucide, giấy phép ISC)
+const ICO = { phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>', chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/>' };
+const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const sub = (t) => String(t || '').replace(/\s*·\s*/g, '. ');
 const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
 ---
 <Store active="home" settings={s} jsonld={[...faqLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: site }]}>
@@ -36,21 +41,16 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     <div class="shade"></div>
     <div class="container in">
       <div class="txt">
-        {H.eyebrow && <div class="eyebrow fade-up" style="animation-delay:.1s">{H.eyebrow}</div>}
-        <h1>{words.map((w, i) => <Fragment><span class:list={['split-word', { hlw: i < (H.title_hl || 0) }]}><span style={`animation-delay:${0.15 + i * 0.06}s`}>{w}</span></span>{' '}</Fragment>)}</h1>
-        {H.lead && <p class="lead fade-up" style="animation-delay:.7s">{H.lead}</p>}
-        <div class="ctas fade-up" style="animation-delay:.85s">
-          <a href="#giai-phap" class="btn sun">{H.cta || 'Xem giải pháp'} <span class="shine"></span></a>
-          {zalo && <a href={zalo} target="_blank" rel="noopener" class="btn nx-ghost-w">Gửi ảnh vườn qua Zalo</a>}
+        <h1>{words.map((w, i) => <Fragment><span class:list={['split-word', { hlw: i < (H.title_hl || 0) }]}><span style={`animation-delay:${0.1 + i * 0.05}s`}>{w}</span></span>{' '}</Fragment>)}</h1>
+        {H.lead && <p class="lead fade-up" style="animation-delay:.5s"><span class="lead-long">{H.lead}</span><span class="lead-short">{H.lead_short || H.lead}</span></p>}
+        <div class="ctas fade-up" style="animation-delay:.6s">
+          {zalo && <a href={zalo} target="_blank" rel="noopener" class="btn sun"><Fragment set:html={ico('camera')} />Gửi ảnh vườn qua Zalo <span class="shine"></span></a>}
+          <a href="#giai-phap" class="btn nx-ghost-w">{H.cta || 'Xem giải pháp'}</a>
         </div>
-        {(H.trust || []).length > 0 && (
-          <ul class="trust fade-up" style="animation-delay:1s">
-            {H.trust.map((t) => <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>{t}</li>)}
-          </ul>
-        )}
+        {H.promise_line && <p class="nx-promise-line fade-up" style="animation-delay:.7s">{H.promise_line}</p>}
       </div>
-      <div class="side fade-up" style="animation-delay:.5s">
-        {H.video && <a href="#tvc" class="nx-play2" aria-label="Xem phim"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt"><b>Xem phim 50 giây</b><small>Chuyện anh Ba thoát thuốc giả</small></span></a>}
+      <div class="side fade-up" style="animation-delay:.4s">
+        {H.video && <a href="#tvc" class="nx-play2" aria-label="Xem phim"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pt"><b>Xem phim 50 giây</b><small>Phim minh họa về chuyện thuốc giả</small></span></a>}
         {heroPacks.length > 0 && (
           <div class="shelf">
             <div class="shelf-h"><span>Sản phẩm tiêu biểu</span><a href="/san-pham">Xem tất cả →</a></div>
@@ -59,53 +59,31 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
         )}
       </div>
     </div>
-    <div class="container stats fade-up" style="animation-delay:1.1s">
-      <div><b>4</b><span>thương hiệu chính hãng<br/>có tem nhãn, số đăng ký</span></div>
-      <div><b>{combos.length || 6}</b><span>combo theo bệnh,<br/>theo mùa vụ</span></div>
-      {phone ? <a href={`tel:${tel(phone)}`}><b>0đ</b><span>chẩn đoán bệnh qua Zalo,<br/>gọi {fmtPhone(phone)}</span></a> : <div><b>0đ</b><span>chẩn đoán bệnh qua Zalo</span></div>}
-      <div><b>COD</b><span>giao tận vườn,<br/>kiểm hàng rồi trả tiền</span></div>
-    </div>
-    {H.hero_badge && <div class="cap">{H.hero_badge}</div>}
+    {H.hero_badge && <div class="cap">Ảnh: {H.hero_badge}</div>}
   </section>
-
-  {(H.promise || []).length > 0 && (
-    <div class="promise" aria-hidden="true"><div class="track">{[0, 1].map(() => H.promise.map((t) => <span>{t}</span>))}</div></div>
-  )}
-
-  {(H.pains || []).length > 0 && (
-    <section class="section nx-pains">
-      <div class="container">
-        <div class="nx-center" data-reveal><div class="eyebrow">Chuyện thật ngoài vườn</div><h2>{H.pains_title}</h2></div>
-        <div class="nx-pain-grid">
-          {H.pains.map((x, i) => <div class="nx-pain" data-reveal style={`--d:${i * 0.08}s`}><span class="ico">{x.ico}</span><h3>{x.title}</h3><p>{x.text}</p></div>)}
-        </div>
-        <div class="nx-center" style="margin-top:28px" data-reveal><a href="#giai-phap" class="btn white">Nông Xanh giải quyết thế nào? ↓</a></div>
-      </div>
-    </section>
-  )}
 
   {PERSONAS.length > 0 && (
     <section class="section" id="giai-phap">
       <div class="container">
         <div class="section-head" data-reveal>
-          <div><div class="eyebrow">Giải pháp theo cây trồng</div><h2>Vườn của bạn trồng gì?</h2></div>
-          <p class="lead" style="max-width:44ch">Chọn cây, xem lịch chăm theo mùa, vấn đề hay gặp và bộ sản phẩm Nông Xanh gợi ý.</p>
+          <div><div class="eyebrow">Theo cây trồng</div><h2>Vườn của bà con trồng gì?</h2></div>
+          <p class="lead" style="max-width:44ch">Chọn cây để xem lịch chăm theo mùa, bệnh hay gặp và sản phẩm Nông Xanh gợi ý.</p>
         </div>
         <div class="nx-crop-tabs" role="tablist" data-reveal>
-          {PERSONAS.map((x, i) => <button class:list={['nx-crop-btn', { on: i === 0 }]} role="tab" data-crop={x.id}><span>{x.ico}</span>{x.label}</button>)}
+          {PERSONAS.map((x, i) => <button class:list={['nx-crop-btn', { on: i === 0 }]} role="tab" data-crop={x.id}>{x.img && <img src={x.img} alt="" loading="lazy" />}{x.label}</button>)}
         </div>
         {PERSONAS.map((x, i) => (
           <div class="nx-crop" data-crop-view={x.id} hidden={i !== 0}>
             <div class="nx-crop-card">
-              <div class:list={['nx-crop-img', { noimg: !x.img }]} style={x.img ? `background-image:url(${x.img})` : ''} data-ico={x.ico}>
+              <div class:list={['nx-crop-img', { noimg: !x.img }]} style={x.img ? `background-image:url(${x.img})` : ''}>
                 <div class="nx-crop-quote"><small>{x.who}</small>“{x.quote}”</div>
               </div>
               <div class="nx-crop-body">
-                <h3>Bà con {x.label.toLowerCase()} cần</h3>
+                <h3>Bà con trồng {x.label.toLowerCase()} cần</h3>
                 <ul class="nx-ticks">{(x.needs || []).map((n) => <li>{n}</li>)}</ul>
                 {(x.stage || []).length > 0 && <Fragment><h3 style="margin-top:18px">Lịch chăm theo mùa</h3><ol class="nx-stage">{x.stage.map((t) => <li>{t}</li>)}</ol></Fragment>}
                 <div class="nx-crop-cta">
-                  <a class="btn sm" href={`/san-pham?loai=cay-${x.id}`}>Tất cả sản phẩm cho {x.label.toLowerCase()}</a>
+                  <a class="btn sm" href={`/san-pham?loai=cay-${x.id}`}>Sản phẩm cho {x.label.toLowerCase()}</a>
                   {cropCombo[x.id] && <a class="btn sm ghost" href={`/san-pham/${cropCombo[x.id].slug}`}>{cropCombo[x.id].name}</a>}
                 </div>
               </div>
@@ -117,20 +95,21 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     </section>
   )}
 
-  {H.video && (
-    <section class="section nx-tvc" id="tvc">
-      <div class="container">
-        <div class="nx-center" data-reveal><div class="eyebrow">Phim ngắn</div><h2>{H.video_title}</h2></div>
-        <div class="nx-video" data-reveal="zoom"><video src={H.video} poster={H.video_poster} controls playsinline preload="none"></video></div>
+  <section class="section" id="san-pham" style="padding-top:0">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div><h2>{H.products_title || 'Sản phẩm nổi bật'}</h2></div>
+        <a href="/san-pham" class="btn ghost sm">Xem tất cả sản phẩm</a>
       </div>
-    </section>
-  )}
+      <div class="grid">{featured.map((p, i) => <ProductCard p={p} delay={i * 0.05} />)}</div>
+    </div>
+  </section>
 
   {combos.length > 0 && (
-    <section class="section">
+    <section class="section nx-combos" style="padding-top:0">
       <div class="container">
         <div class="section-head" data-reveal>
-          <div><div class="eyebrow">Combo theo bệnh, theo mùa</div><h2>Mua theo bộ, đúng bệnh, lợi hơn</h2></div>
+          <div><div class="eyebrow">Combo</div><h2>Mỗi bệnh một bộ thuốc, rẻ hơn mua lẻ</h2></div>
           <a href="/san-pham?loai=combo" class="btn ghost sm">Xem tất cả combo</a>
         </div>
         <div class="combo-grid">
@@ -141,7 +120,7 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
                 <img src={p.image} alt={p.name} loading="lazy" />
               </div>
               <div class="body">
-                <small class="nx-combo-sub">{p.subtitle}</small>
+                <small class="nx-combo-sub">{sub(p.subtitle)}</small>
                 <h3>{p.name}</h3>
                 <ul class="items">{(p.components || []).map((c) => <li>{c.qty > 1 ? `${c.qty} × ` : ''}{c.name}</li>)}</ul>
                 <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
@@ -156,22 +135,50 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     </section>
   )}
 
-  {(H.solutions || []).length > 0 && (
-    <section class="section nx-solutions">
+  {E.name && (
+    <section class="section" style="padding-top:0" id="ky-thuat">
       <div class="container">
-        <div class="nx-center" data-reveal><div class="eyebrow">Không chỉ bán vật tư</div><h2>{H.solutions_title}</h2></div>
-        <div class="nx-sol-grid">
-          {H.solutions.map((x, i) => <div class="nx-sol" data-reveal style={`--d:${i * 0.06}s`}><span class="ico">{x.ico}</span><h3>{x.title}</h3><p>{x.text}</p></div>)}
+        <div class="nx-expert" data-reveal>
+          <div>
+            <h2>{H.cta_title}</h2>
+            <p>{H.cta_text}</p>
+            <ol class="nx-steps">
+              <li><b>Chụp ảnh</b>lá, trái, rễ hoặc thân cây đang bệnh</li>
+              <li><b>Gửi Zalo</b>kèm tên cây, tuổi cây, đã phun gì</li>
+              <li><b>Nhận chỉ dẫn</b>bệnh gì, thuốc nào, liều bao nhiêu</li>
+            </ol>
+            <div class="nx-expert-who"><b>{E.name}</b><span>{E.role}</span></div>
+          </div>
+          <div class="nx-expert-cta">
+            {zalo && <a class="btn sun" href={zalo} target="_blank" rel="noopener"><Fragment set:html={ico('chat')} />Nhắn Zalo gửi ảnh <span class="shine"></span></a>}
+            {phone && <a class="btn white" href={`tel:${tel(phone)}`}><Fragment set:html={ico('phone')} />Gọi {fmtPhone(phone)}</a>}
+            <a class="btn ghost" style="color:#fff" href="/lien-he?chu-de=tu-van"><Fragment set:html={ico('mail')} />Để lại lời nhắn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {H.video && (
+    <section class="section nx-tvc" id="tvc">
+      <div class="container">
+        <div class="nx-tvc-wrap" data-reveal>
+          <div class="nx-tvc-txt">
+            <h2>{H.video_title}</h2>
+            <p>Anh Ba phun ba lần thuốc mà vườn vẫn chết, vì mua phải thuốc giả. Phim kể cách anh tìm lại được hàng thật và người chỉ đúng thuốc.</p>
+            <small>Phim minh họa. Nhân vật và câu chuyện được dựng lại.</small>
+          </div>
+          <div class="nx-video"><video src={H.video} poster={H.video_poster} controls playsinline preload="none"></video></div>
         </div>
       </div>
     </section>
   )}
 
   {(H.garden || []).length > 0 && (
-    <section class="section" style="padding-top:0">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <div><div class="eyebrow">Ảnh thật, vườn thật</div><h2>{H.garden_title}</h2></div>
+          <div><div class="eyebrow">Vườn của Nông Xanh</div><h2>{H.garden_title}</h2></div>
           {H.garden_lead && <p class="lead" style="max-width:46ch">{H.garden_lead}</p>}
         </div>
         <div class="nx-garden">
@@ -181,54 +188,12 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     </section>
   )}
 
-  <section class="section" id="san-pham" style="padding-top:0">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div><div class="eyebrow">{H.products_eyebrow || 'Sản phẩm'}</div><h2>{H.products_title || 'Sản phẩm nổi bật'}</h2></div>
-        <a href="/san-pham" class="btn ghost sm">Xem tất cả</a>
-      </div>
-      <div class="grid">{featured.map((p, i) => <ProductCard p={p} delay={i * 0.05} />)}</div>
-    </div>
-  </section>
-
-  {(H.brands || []).length > 0 && (
-    <section class="section nx-brands">
-      <div class="container">
-        <div class="nx-center" data-reveal><div class="eyebrow">Đối tác thương hiệu</div><h2>{H.brands_title}</h2></div>
-        <div class="nx-brand-grid">
-          {H.brands.map((b, i) => <a class="nx-brand" href={`/san-pham?loai=th-${b.line}`} data-reveal style={`--d:${i * 0.06}s`}><div class="nx-brand-packs">{brandPacks(b.line).map((p) => <img src={(p.image || '').replace('.webp', '-sm.webp')} alt={p.name} loading="lazy" />)}</div><b>{b.name}</b><span>{b.sub}</span><small>{brandCount(b.line)} sản phẩm →</small></a>)}
-        </div>
-      </div>
-    </section>
-  )}
-
   {(H.testimonials || []).length > 0 && (
-    <section class="section">
-      <div class="container">
-        <div class="nx-center" data-reveal><div class="eyebrow">Nhà vườn nói gì</div><h2>Cảm nhận của bà con</h2></div>
-        <div class="nx-testi-grid">
-          {H.testimonials.map((t, i) => <figure class="nx-testi" data-reveal style={`--d:${i * 0.06}s`}>{t.img && <img src={t.img} alt={t.name} loading="lazy" />}<blockquote>“{t.text}”</blockquote><figcaption><b>{t.name}</b><span>{t.place}</span></figcaption></figure>)}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {E.name && (
     <section class="section" style="padding-top:0">
       <div class="container">
-        <div class="nx-expert" data-reveal>
-          <div>
-            <div class="eyebrow" style="color:#b9d97a">Gặp kỹ thuật viên</div>
-            <h2>{H.cta_title}</h2>
-            <p>{H.cta_text}</p>
-            <div class="nx-expert-who"><b>{E.name}</b><span>{E.role}</span></div>
-            <p class="nx-expert-quote">“{E.text}”</p>
-          </div>
-          <div class="nx-expert-cta">
-            {phone && <a class="btn white" href={`tel:${tel(phone)}`}>📞 Gọi {fmtPhone(phone)}</a>}
-            {zalo && <a class="btn sun" href={zalo} target="_blank" rel="noopener">💬 Nhắn Zalo gửi ảnh <span class="shine"></span></a>}
-            <a class="btn ghost" style="color:#fff" href="/lien-he?chu-de=tu-van">Để lại lời nhắn</a>
-          </div>
+        <div class="nx-center" data-reveal><h2>Bà con nói gì</h2></div>
+        <div class="nx-testi-grid">
+          {H.testimonials.map((t, i) => <figure class="nx-testi" data-reveal style={`--d:${i * 0.06}s`}>{t.img && <img src={t.img} alt={t.name} loading="lazy" />}<blockquote>“{t.text}”</blockquote><figcaption><b>{t.name}</b><span>{t.place}</span></figcaption></figure>)}
         </div>
       </div>
     </section>
@@ -238,25 +203,14 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     <section class="section" style="padding-top:0" id="thu-nhap">
       <div class="container">
         <div class="ctv-band" data-reveal>
-          <div class="eyebrow">Kiếm thêm thu nhập · Cộng tác viên</div>
-          <h2 style="max-width:22ch">Giới thiệu hàng thật cho bà con, nhận hoa hồng mỗi đơn</h2>
-          <p style="max-width:60ch;font-size:1.1rem">Bạn là đại lý nhỏ, kỹ thuật viên, trưởng thôn hay chỉ là người hay được hàng xóm hỏi “xài thuốc gì”? Đăng ký miễn phí, nhận link và mã riêng. Mỗi đơn qua link của bạn đều có hoa hồng, cộng thêm hoa hồng từ người bạn giới thiệu.</p>
+          <div class="eyebrow">Cộng tác viên</div>
+          <h2 style="max-width:22ch">Giới thiệu hàng thật cho hàng xóm, nhận hoa hồng mỗi đơn</h2>
+          <p style="max-width:60ch;font-size:1.1rem">Bạn là đại lý nhỏ, kỹ thuật viên, trưởng thôn hay chỉ là người hay được hỏi “xài thuốc gì”? Đăng ký miễn phí để nhận link và mã riêng. Mỗi đơn qua link của bạn đều có hoa hồng.</p>
           <div class="tiers">
-            {tiers.map((t) => <div class="tier"><small>{t.name}</small><b>{t.direct}%</b><div>Gián tiếp 1: <b style="display:inline;font-size:1rem">{t.l1}%</b> · Gián tiếp 2: <b style="display:inline;font-size:1rem">{t.l2}%</b></div><small>{t.min_sales ? `Doanh số từ ${(t.min_sales / 1e6).toLocaleString('vi-VN')} triệu/tháng` : 'Ngay khi đăng ký'}</small></div>)}
+            {tiers.map((t) => <div class="tier"><small>{t.name}</small><b>{t.direct}%</b><small>{t.min_sales ? `Doanh số từ ${(t.min_sales / 1e6).toLocaleString('vi-VN')} triệu/tháng` : 'Ngay khi đăng ký'}</small></div>)}
           </div>
-          <div class="nx-earn">Ví dụ: giới thiệu 10 vườn, mỗi vườn mua bao phân 820.000đ mỗi tháng → hoa hồng trực tiếp {vnd(820000 * 10 * (tiers[0]?.direct || 3) / 100)}/tháng, chưa tính hoa hồng gián tiếp.</div>
+          <div class="nx-earn">Ví dụ: giới thiệu 10 vườn, mỗi vườn mua một bao phân 820.000đ mỗi tháng, bạn nhận {vnd(820000 * 10 * (tiers[0]?.direct || 3) / 100)} mỗi tháng.</div>
           <div style="margin-top:24px;position:relative;z-index:1"><a href="/ctv" class="btn">Đăng ký cộng tác viên miễn phí <span class="shine"></span></a></div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  {(H.youtube || []).length > 0 && (
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="section-head" data-reveal><div><div class="eyebrow">Video hướng dẫn</div><h2>Xem kỹ thuật ngay tại vườn</h2></div><a class="btn ghost sm" href="https://www.youtube.com/@Chanhdayantoan" target="_blank" rel="noopener">Kênh YouTube Nông Xanh</a></div>
-        <div class="nx-yt-grid">
-          {H.youtube.map((v) => <a class="nx-yt" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" data-reveal><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} loading="lazy" /><span class="nx-yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>{v.title}</b></a>)}
         </div>
       </div>
     </section>
@@ -265,9 +219,9 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
   {(H.knowledge || []).length > 0 && (
     <section class="section" style="padding-top:0">
       <div class="container">
-        <div class="section-head" data-reveal><div><div class="eyebrow">Kiến thức canh tác</div><h2>{H.knowledge_title}</h2></div></div>
+        <div class="section-head" data-reveal><div><h2>{H.knowledge_title}</h2></div>{(H.youtube || []).length > 0 && <a class="btn ghost sm" href="https://www.youtube.com/@Chanhdayantoan" target="_blank" rel="noopener">Video kỹ thuật trên YouTube</a>}</div>
         <div class="nx-kb-grid">
-          {H.knowledge.map((k, i) => <a class="nx-kb" href={k.url} target="_blank" rel="noopener" data-reveal style={`--d:${i * 0.05}s`}><img src={k.img} alt={k.title} loading="lazy" /><b>{k.title}</b><small>Đọc bài →</small></a>)}
+          {H.knowledge.slice(0, 3).map((k, i) => <a class="nx-kb" href={k.url} target="_blank" rel="noopener" data-reveal style={`--d:${i * 0.05}s`}><img src={k.img} alt={k.title} loading="lazy" /><b>{k.title}</b><small>Đọc bài →</small></a>)}
         </div>
       </div>
     </section>
@@ -276,7 +230,7 @@ const fmtPhone = (x) => tel(x).replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
   {FAQS.length > 0 && (
     <section class="section" style="padding-top:0">
       <div class="container">
-        <div style="text-align:center;margin-bottom:30px" data-reveal><div class="eyebrow">Hỏi nhanh, đáp gọn</div><h2>Câu hỏi thường gặp</h2></div>
+        <div style="text-align:center;margin-bottom:30px" data-reveal><h2>Câu hỏi thường gặp</h2></div>
         <div class="faq">{FAQS.map(([q, a], i) => <details data-reveal style={`--d:${i * 0.04}s`} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </div>
     </section>

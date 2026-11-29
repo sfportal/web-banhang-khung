@@ -364,3 +364,70 @@ p, .lead { text-wrap: pretty; }
 #thu-nhap .nx-earn { background: rgba(34, 52, 26, .07); color: var(--ink); }
 #thu-nhap .ctv-band .btn { background: var(--green-d, #22341a); color: #fff; }
 #thu-nhap .ctv-band::before, #thu-nhap .ctv-band::after { opacity: .35; }
+
+/* ===== Đợt 5 (29/11/2026): sửa theo bản đánh giá giao diện ===== */
+/* Nhãn nhỏ phía trên tiêu đề: chữ thường, không giãn chữ */
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 700; }
+.nx-combo-sub { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+/* Màn đầu: tiêu đề một màu, câu cam kết duy nhất */
+.nx-hero2 h1 { max-width: 14ch; margin-top: 0; }
+.nx-hero2 .btn svg, .nx-expert-cta .btn svg { width: 20px; height: 20px; flex: none; }
+.nx-hero2 .btn, .nx-expert-cta .btn { display: inline-flex; align-items: center; gap: 10px; }
+.nx-promise-line { color: rgba(255, 255, 255, .8); font-size: .95rem; max-width: 52ch; margin: 0; padding-left: 14px; border-left: 3px solid #c4e27f; }
+.lead-short { display: none; }
+.nx-hero2 .in { padding-bottom: 56px; }
+.nx-hero2 .shade { background: linear-gradient(90deg, rgba(10, 24, 9, .92) 0%, rgba(10, 24, 9, .78) 36%, rgba(10, 24, 9, .3) 64%, rgba(10, 24, 9, .1) 100%); }
+.shelf { background: rgba(12, 26, 10, .55); }
+/* Tab cây trồng: ảnh tròn thật thay emoji */
+.nx-crop-btn { padding: 6px 18px 6px 6px; min-height: 52px; }
+.nx-crop-btn img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+/* Thẻ sản phẩm: bỏ nhãn đè lên ảnh, chữ tối thiểu 12px */
+.card .media .tags .badge:not(.red) { display: none; }
+.card .badge, .card .sub { font-size: 12.5px; }
+/* Khối kỹ thuật viên: 3 bước */
+.nx-steps { list-style: none; counter-reset: s; padding: 0; margin: 22px 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.nx-steps li { counter-increment: s; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; padding: 16px; font-size: .9rem; color: rgba(255, 255, 255, .8); line-height: 1.45; }
+.nx-steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #c4e27f; color: #1c3313; font-weight: 800; margin-bottom: 10px; }
+.nx-steps b { display: block; color: #fff; font-size: 1rem; margin-bottom: 2px; }
+/* Phim: chữ bên trái, phim bên phải */
+.nx-tvc-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 44px; align-items: center; }
+.nx-tvc-txt p { color: rgba(255, 255, 255, .78); }
+.nx-tvc-txt small { color: rgba(255, 255, 255, .55); font-size: .82rem; }
+.nx-tvc .nx-video { margin: 0; max-width: none; }
+/* Vùng bấm tối thiểu 44px */
+.btn.sm { min-height: 44px; display: inline-flex; align-items: center; }
+.faq summary { min-height: 48px; }
+@media (max-width: 960px) {
+  .nx-tvc-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .nx-steps { grid-template-columns: 1fr; }
+  .nx-steps li { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: start; }
+  .nx-steps li::before { margin: 0; grid-row: span 2; }
+  .nx-hero2 .in { padding-top: max(200px, 34vw); }
+}
+@media (max-width: 560px) {
+  .lead-long { display: none; }
+  .lead-short { display: inline; }
+  .nx-hero2 h1 { font-size: 2.2rem; }
+  .nx-hero2 .ctas { margin: 18px 0 16px; gap: 10px; }
+  .nx-hero2 .ctas .btn { min-height: 52px; }
+  .nx-promise-line { font-size: .86rem; }
+  .nx-hero2 .in { padding-bottom: 36px; }
+}
+/* Tôn trọng chế độ giảm chuyển động của máy */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+@media (max-width: 560px) {
+  .ctv-link { display: none !important; }
+  .nx-combos .combo-card:nth-child(n+4) { display: none; }
+  #san-pham .grid > :nth-child(n+7) { display: none; }
+  #thu-nhap .tiers { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #thu-nhap .tier { padding: 12px 10px; }
+  #thu-nhap .tier b { font-size: 1.7rem; }
+  #thu-nhap .tier small { font-size: 12px; line-height: 1.3; }
+}
+.shelf .sp b, .nx-hero2 .cap, .combo-card .badge { font-size: 12px; }
+@media (max-width: 560px) { .shelf .sp b { font-size: 12px; } }
+.shelf-h a { padding: 12px 4px; margin: -12px -4px; }
+.site-footer a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
