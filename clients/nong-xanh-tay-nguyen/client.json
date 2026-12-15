@@ -3,8 +3,8 @@
   "industry": "vat-tu-nong-nghiep",
   "brand": {
     "name": "Nông Xanh Tây Nguyên",
-    "legal_name": "Nông Xanh Tây Nguyên",
-    "tagline": "Tốt từ tâm, nâng tầm nông sản Việt",
+    "legal_name": "Công ty Cổ phần Nông Xanh Tây Nguyên",
+    "tagline": "Vững gốc – Vươn xa",
     "logo": "/assets/img/logo.png",
     "logo_light": "/assets/img/logo-light.png",
     "favicon": "/assets/img/favicon.png",
@@ -13,14 +13,14 @@
     "order_prefix": "NX"
   },
   "theme": {
-    "primary": "#344d25",
-    "primary_dark": "#22341a",
-    "primary_light": "#e8eedd",
-    "accent": "#78a330",
-    "accent_dark": "#5b8122",
-    "accent_light": "#eef5dc",
-    "background": "#f6f3e8",
-    "ink": "#1f2a18",
+    "primary": "#0b6037",
+    "primary_dark": "#084528",
+    "primary_light": "#ebf2ef",
+    "accent": "#d4a534",
+    "accent_dark": "#b68e2d",
+    "accent_light": "#fcf8ef",
+    "background": "#f5f7f2",
+    "ink": "#063820",
     "custom_css": "/assets/css/client.css"
   },
   "features": {
